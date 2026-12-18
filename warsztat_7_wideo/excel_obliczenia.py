@@ -1,7 +1,7 @@
 """Ćwiczenie „Metryki dla materiałów multimedialnych” – sama część liczbowa (polecenia 1 i 2).
 
 Uruchomienie:  python3 excel_obliczenia.py
-Zapisuje Metryki_wideo_obliczenia.xlsx: zakładki „Zadanie 1” i „Zadanie 2”, wszystko liczone formułami.
+Zapisuje Metryki_wideo_obliczenia.xlsx: zakładki „Zadanie 1”, „Zadanie 2” i „Zadanie 3”, liczby liczone formułami.
 """
 from pathlib import Path
 
@@ -184,6 +184,89 @@ wyk.legend.position = "b"
 wyk.gapWidth = 80
 wyk.width, wyk.height = 18, 9
 wsr.add_chart(wyk, "A10")
+
+# ================================================================ Zadanie 3
+w3 = wb.create_sheet("Zadanie 3")
+w3["A1"] = "Zadanie 3. Dobór materiału do celu kampanii"
+w3["A1"].font = Font(bold=True, size=14)
+for c, szer in zip("ABCDEFG", (24, 12, 30, 12, 30, 12, 70)):
+    w3.column_dimensions[c].width = szer
+N3 = ["Cel", "Materiał", "Główny KPI", "Wynik", "Metryka pomocnicza", "Wynik", "Uzasadnienie"]
+T0 = 3
+for c, n in enumerate(N3, 1):
+    w3.cell(row=T0, column=c, value=n)
+Z1 = "'Zadanie 1'!"
+WR = {nazwa: R0 + 1 + i for i, (nazwa, *_) in enumerate(DANE)}   # wiersz filmu w zakładce Zadanie 1
+CELE = [
+    ("Duża liczba startów", "Reels 3", "Liczba startów", f"={Z1}D{WR['Reels 3']}", LICZBA,
+     "Odtworzenia ≥3 s / starty", f"=ROUND({Z1}E{WR['Reels 3']}/{Z1}D{WR['Reels 3']},4)",
+     "Najwięcej startów ze wszystkich: 40 000, czyli o 5 000 więcej niż Reels 2 i o 18 000 więcej niż najlepszy film Video (22 000). "
+     "90,00% startów trwa co najmniej 3 sekundy, więc ludzie nie wyłączają filmu od razu."),
+    ("Utrzymanie uwagi przez większą część filmu", "Video 3", "Średni procent obejrzenia", f"={Z1}N{WR['Video 3']}", PROC,
+     "Osiągnięcie 95% długości", f"={Z1}K{WR['Video 3']}",
+     "Widz ogląda średnio 45 s z 75 s, czyli 60,00% filmu, najwięcej ze wszystkich. Do końca dochodzi jednak tylko 20,00% startów. "
+     "Gdyby ważne było dotarcie do samego końca, lepszy byłby Tutorial 3 (35,00%)."),
+    ("Zachęcanie do udostępniania", "Tutorial 3", "Udostępnienia względem startów", f"={Z1}M{WR['Tutorial 3']}", PROC,
+     "ER względem startów", f"={Z1}L{WR['Tutorial 3']}",
+     "490 udostępnień na 10 000 startów, czyli 4,90%, najwięcej ze wszystkich. ER 9,20%. "
+     "Reels 3 ma więcej udostępnień w sztukach (780), ale przy 4 razy większej liczbie startów to tylko 1,95%."),
+]
+r = T0
+for cel, mat, kpi, f1, fmt1, pom, f2, uz in CELE:
+    r += 1
+    for c, v in ((1, cel), (2, mat), (3, kpi), (5, pom), (7, uz)):
+        w3.cell(row=r, column=c, value=v)
+    w3.cell(row=r, column=2).font = Font(bold=True)
+    w3.cell(row=r, column=4, value=f1).number_format = fmt1
+    w3.cell(row=r, column=6, value=f2).number_format = PROC
+    for c in range(1, 8):
+        w3.cell(row=r, column=c).alignment = Alignment(wrap_text=True, vertical="top", horizontal="right" if c in (4, 6) else "left")
+ramka(w3, T0, r, 1, 7)
+
+# miejsca w rankingach
+r += 2
+w3.cell(row=r, column=1, value="Miejsca w rankingach (1 = najlepszy)").font = Font(bold=True, size=12)
+r += 1
+K0 = r
+RANKI = [("Starty", "D"), ("Osiągnięcie 95%", "K"), ("ER / starty", "L"), ("Udostępnienia / starty", "M"), ("Średni % obejrzenia", "N")]
+w3.cell(row=r, column=1, value="Materiał")
+for j, (n, _) in enumerate(RANKI):
+    w3.cell(row=r, column=2 + j, value=n)
+for i in range(len(DANE)):
+    r += 1
+    zr = R0 + 1 + i
+    w3.cell(row=r, column=1, value=f"={Z1}A{zr}")
+    for j, (_, kol) in enumerate(RANKI):
+        k = w3.cell(row=r, column=2 + j, value=f"=RANK({Z1}{kol}{zr},{Z1}${kol}${R0 + 1}:${kol}${R1},0)")
+        k.alignment = Alignment(horizontal="center")
+ramka(w3, K0, r, 1, 1 + len(RANKI))
+w3.row_dimensions[K0].height = 32
+w3.conditional_formatting.add(f"B{K0 + 1}:{chr(ord('A') + len(RANKI))}{r}",
+                              FormulaRule(formula=[f"B{K0 + 1}=1"], fill=LIDER_TLO, font=LIDER_FONT))
+r += 1
+w3.cell(row=r, column=1, value="Remis = to samo miejsce (sześć filmów ma 20,00% osiągnięcia 95%, więc wszystkie są na 4. miejscu).").font = Font(size=9, color="595959")
+
+r += 2
+w3.cell(row=r, column=1, value="Dlaczego rankingi się różnią").font = Font(bold=True, size=12)
+for txt in [
+    "Liczby a procenty: Reels mają najwięcej startów, więc wygrywają w liczbach (np. 780 udostępnień). Po podzieleniu przez starty wygrywają Tutoriale (4,90%).",
+    "Sekundy a procent filmu: Tutorial 3 jest oglądany najdłużej (150 s), ale to 50,00% filmu. Video 3 tylko 45 s, ale to 60,00%.",
+    "Średni procent a dotarcie do końca: Video 3 ma 60,00% średnio, ale do końca dochodzi 20,00% startów. Tutorial 3 ma 50,00% średnio, a do końca dochodzi 35,00%.",
+    "ER: Tutorial 2 (9,24%) i Tutorial 3 (9,20%) różnią się tylko o 0,04 punktu procentowego, to praktycznie remis.",
+]:
+    r += 1
+    w3.cell(row=r, column=1, value="• " + txt)
+
+# pytanie końcowe
+r += 2
+w3.cell(row=r, column=1, value="Czy tabela pozwala wskazać materiał, który najlepiej sprzedaje?").font = Font(bold=True, size=12)
+r += 1
+w3.cell(row=r, column=1, value="Nie. Tabela ma tylko dane o oglądaniu i reakcjach, nie ma żadnych danych o sprzedaży. Brakuje:").font = Font(bold=True)
+for txt in ["kliknięć w link pod filmem i CTR,", "wejść do sklepu z linków oznaczonych UTM,", "liczby zakupów przypisanych do filmu i przychodu,",
+            "kosztu filmu i promocji (do policzenia ROAS),", "liczby unikalnych odbiorców, bo starty to nie osoby,",
+            "danych z dłuższego okresu niż 7 dni, bo zakup może przyjść później."]:
+    r += 1
+    w3.cell(row=r, column=1, value="• " + txt)
 
 wb.save(XLSX)
 print("Zapisano", XLSX)
