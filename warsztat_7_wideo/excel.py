@@ -322,62 +322,66 @@ wn.column_dimensions["B"].width = 100
 wn["A1"] = "Wnioski"
 wn["A1"].font = Font(bold=True, size=14)
 WNIOSKI = [
-    ("1. Wskaźniki dla materiałów", None),
-    ("Liderzy",
-     "Najwięcej startów ma Reels 3 (40 000). Najwyższe osiągnięcie 95% długości ma Tutorial 3 (35,00%), najwyższe ER Tutorial 2 (9,24%), "
-     "a najwięcej udostępnień na start Tutorial 3 (4,90%). Najwyższy średni procent obejrzenia ma Video 3 (60,00%)."),
-    ("Długość filmu",
-     "Tutorial 3 ma najdłuższy średni czas oglądania (150 s), ale to tylko 50,00% filmu, bo film trwa 300 s. "
-     "Video 3 jest oglądany średnio 45 s, a to 60,00% jego długości i najlepszy wynik ze wszystkich. "
-     "Gdybyśmy patrzyli tylko na sekundy, Video 3 byłby daleko za tutorialami."),
+    ("1. Wskaźniki dla filmów", None),
+    ("Co liczymy",
+     "Każdy wskaźnik to dzielenie przez liczbę startów albo przez długość filmu. Przykład dla Video 1: "
+     "ER = 450 / 15 000 = 3,00%, czyli na 100 startów są 3 reakcje. Średni procent obejrzenia = 35 s / 90 s = 38,89%, "
+     "czyli przeciętnie ogląda się trochę ponad 1/3 filmu."),
+    ("Kto wygrywa w czym",
+     "Najwięcej startów: Reels 3 (40 000).\n"
+     "Najwięcej dochodzi do końca: Tutorial 3 (35,00%).\n"
+     "Najwyższe ER: Tutorial 2 (9,24%), Tutorial 3 tuż za nim (9,20%).\n"
+     "Najwięcej udostępnień na start: Tutorial 3 (4,90%).\n"
+     "Największa część filmu obejrzana: Video 3 (60,00%)."),
+    ("Uwaga na długość filmu",
+     "Tutorial 3 jest oglądany średnio 150 s, czyli najdłużej, ale to tylko połowa filmu (50,00%), bo film trwa 300 s. "
+     "Video 3 jest oglądany tylko 45 s, ale to 60,00% filmu, najwięcej ze wszystkich. Same sekundy faworyzują długie filmy."),
     ("Średni % a dotarcie do końca",
-     "Te dwie miary nie zawsze idą w parze. Video 3 ma najwyższy średni procent obejrzenia (60,00%), ale do 95% długości dochodzi tylko 20,00% startów. "
-     "W tutorialach jest odwrotnie: średnio ogląda się od 48,21% do 50,00% filmu, a do końca dochodzi od 32,94% do 35,00% startów."),
+     "To dwie różne rzeczy. Video 3 ma najlepszy średni procent (60,00%), ale do końca dochodzi tylko 20,00% startów. "
+     "W Tutorialu 3 średnio ogląda się połowę filmu, ale do końca dochodzi aż 35,00% startów."),
     ("Dodatkowe miary",
-     "Reelsy najlepiej zatrzymują widza na pierwsze 3 sekundy (90,00% startów), Video i tutoriale od 80,00% do 82,61%. "
-     "Do połowy filmu najczęściej dochodzą tutoriale (od 56,47% do 60,00% startów). "
-     "Łączny czas oglądania jest największy dla Tutorialu 3 (416,67 godz.), chociaż ma tylko 10 000 startów. Reels 3 przy 40 000 startów ma 222,22 godz."),
+     "Reelsy najlepiej łapią widza na początku: 90,00% startów trwa co najmniej 3 sekundy. "
+     "Najwięcej godzin oglądania ma Tutorial 3 (416,67 godz.), chociaż ma tylko 10 000 startów."),
     ("2. Porównanie serii", None),
+    ("Jak liczymy serię",
+     "Najpierw dodajemy liczby z trzech filmów, potem dzielimy. Np. ER serii Video = (450 + 550 + 650) / (15 000 + 18 500 + 22 000) "
+     "= 1 650 / 55 500 = 2,97%. Nie liczymy średniej z procentów, bo filmy mają różną liczbę startów."),
     ("Reels",
-     "Najwięcej startów: 105 000, czyli 55,79% wszystkich startów. ER 4,57%, udostępnienia 1,94%, osiągnięcie 95% 20,00%. Reelsy dają przede wszystkim zasięg."),
+     "Dużo widzów, średnie zaangażowanie: 105 000 startów (55,79% wszystkich), ER 4,57%, udostępnienia 1,94%."),
     ("Tutorial",
-     "Najmniej startów (27 700, czyli 14,72%), ale najlepsze wskaźniki: ER 9,21%, udostępnienia 4,55%, osiągnięcie 95% 34,30%. "
-     "Tutoriale mają też największy łączny czas oglądania: 1 045,00 godz."),
+     "Mało widzów, ale bardzo zaangażowanych: 27 700 startów, ER 9,21%, udostępnienia 4,55%, do końca dochodzi 34,30%. "
+     "Najwięcej godzin oglądania: 1 045,00 godz."),
     ("Video",
-     "55 500 startów (29,49%) i najsłabsze wyniki: ER 2,97%, udostępnienia 0,97%, osiągnięcie 95% 20,00%."),
-    ("Podsumowanie serii",
-     "Reelsy dają zasięg, tutoriale zaangażowanie i czas oglądania, a seria Video wypada najsłabiej w interakcjach."),
-    ("3. Dobór materiału do celu", None),
-    ("Duża liczba startów",
-     "Materiał: Reels 3.\n"
-     "Główny KPI: liczba startów, 40 000 (najwięcej ze wszystkich).\n"
+     "Wypada najsłabiej: 55 500 startów, ER 2,97%, udostępnienia 0,97%, do końca dochodzi 20,00%."),
+    ("3. Który film do jakiego celu", None),
+    ("Dużo startów",
+     "Film: Reels 3.\n"
+     "Główny KPI: liczba startów, 40 000 (najwięcej).\n"
      "Metryka pomocnicza: odtworzenia ≥3 s / starty, 90,00%.\n"
-     "Ma o 5 000 startów więcej niż Reels 2 i o 18 000 więcej niż najlepszy z serii Video (Video 3, 22 000). "
-     "90,00% startów trwa co najmniej 3 s, więc to nie są przypadkowe kliknięcia."),
-    ("Utrzymanie uwagi przez większą część filmu",
-     "Materiał: Video 3.\n"
+     "Ma o 5 000 startów więcej niż Reels 2 i o 18 000 więcej niż najlepszy film Video. Ludzie nie wyłączają go od razu."),
+    ("Ludzie oglądają większą część filmu",
+     "Film: Video 3.\n"
      "Główny KPI: średni procent obejrzenia, 60,00% (45 s z 75 s).\n"
      "Metryka pomocnicza: osiągnięcie 95% długości, 20,00%.\n"
-     "Jeśli zależy nam, żeby ludzie dotrwali do samego końca (np. bo na końcu jest link), lepszy byłby Tutorial 3 z wynikiem 35,00%."),
-    ("Zachęcanie do udostępniania",
-     "Materiał: Tutorial 3.\n"
+     "Gdyby na końcu filmu był ważny link, lepszy byłby Tutorial 3 (do końca dochodzi 35,00%)."),
+    ("Ludzie udostępniają film",
+     "Film: Tutorial 3.\n"
      "Główny KPI: udostępnienia / starty, 4,90%.\n"
      "Metryka pomocnicza: ER względem startów, 9,20%.\n"
-     "Reels 3 ma więcej udostępnień w sztukach (780 wobec 490), ale w stosunku do startów tylko 1,95%."),
-    ("Różnice w rankingach",
-     "Rankingi się różnią, bo jedne metryki to liczby, a inne wskaźniki. Reelsy wygrywają w liczbach, bo mają najwięcej startów, a tutoriale we wskaźnikach. "
-     "Sekundy oglądania premiują długie filmy, a procent obejrzenia krótkie. "
-     "W ER prowadzi Tutorial 2 (9,24%), ale Tutorial 3 jest tylko 0,04 punktu procentowego niżej (9,20%), więc to praktycznie remis."),
-    ("Pytanie końcowe", None),
-    ("Czy tabela pozwala wskazać, który materiał najlepiej sprzedaje?",
-     "Nie. W tabeli są tylko dane o oglądaniu i reakcjach, a nie ma żadnych danych o sprzedaży. Żeby to ocenić, potrzebowalibyśmy:\n"
-     "- kliknięć w link i CTR,\n"
-     "- wejść do sklepu z linków oznaczonych UTM,\n"
-     "- liczby zakupów przypisanych do każdego filmu i przychodu,\n"
-     "- kosztu filmu i promocji (żeby policzyć ROAS),\n"
-     "- liczby unikalnych odbiorców, bo starty to nie osoby,\n"
-     "- danych z dłuższego okresu niż 7 dni, bo zakup może przyjść później.\n"
-     "Duże zaangażowanie nie musi oznaczać sprzedaży. Widzieliśmy to w zadaniu SCV: najwięcej reakcji miał Reels, a najlepiej sprzedawał post z obrazem."),
+     "Reels 3 ma więcej udostępnień w sztukach (780), ale przy 4 razy większej liczbie startów to tylko 1,95%."),
+    ("Dlaczego rankingi się różnią",
+     "Reelsy wygrywają w liczbach, bo mają najwięcej startów. Po podzieleniu przez starty wygrywają tutoriale. "
+     "W sekundach wygrywają długie filmy, a w procencie filmu krótsze. W ER Tutorial 2 (9,24%) i Tutorial 3 (9,20%) mają praktycznie remis (0,04 p.p. różnicy)."),
+    ("4. Pytanie końcowe", None),
+    ("Czy tabela pokazuje, który film najlepiej sprzedaje?",
+     "Nie. W tabeli są tylko dane o oglądaniu i reakcjach, nie ma nic o sprzedaży. Potrzebowalibyśmy:\n"
+     "- ile osób kliknęło link pod filmem (CTR),\n"
+     "- ile weszło do sklepu z linków UTM,\n"
+     "- ile było zakupów po każdym filmie i za ile,\n"
+     "- ile kosztował film i promocja (ROAS),\n"
+     "- ile było różnych osób, bo starty to nie ludzie,\n"
+     "- danych z dłuższego czasu niż 7 dni.\n"
+     "W zadaniu SCV najwięcej reakcji miał Reels, a najlepiej sprzedawał post z obrazem."),
 ]
 r = 2
 for etykieta, tekst in WNIOSKI:
